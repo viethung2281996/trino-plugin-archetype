@@ -5,13 +5,14 @@
     <parent>
         <groupId>io.airlift</groupId>
         <artifactId>airbase</artifactId>
-        <version>148</version>
+        <version>229</version>
     </parent>
 
     <groupId>pl.net.was</groupId>
     <artifactId>trino-example-jdbc</artifactId>
     <version>0.9-SNAPSHOT</version>
     <packaging>trino-plugin</packaging>
+    <description>Trino - Example JDBC connector</description>
 
     <licenses>
         <license>
@@ -21,22 +22,9 @@
         </license>
     </licenses>
 
-    <scm>
-        <developerConnection>scm:git:https://github.com/${githubOwner}/${githubRepo}.git</developerConnection>
-        <tag>HEAD</tag>
-    </scm>
-
-    <distributionManagement>
-        <repository>
-            <id>github</id>
-            <name>GitHub Maven Packages</name>
-            <url>https://maven.pkg.github.com/${githubOwner}/${githubRepo}</url>
-        </repository>
-    </distributionManagement>
-
     <properties>
-        <project.build.targetJdk>21</project.build.targetJdk>
-        <air.java.version>21.0.1</air.java.version>
+        <project.build.targetJdk>23</project.build.targetJdk>
+        <air.java.version>23.0.0</air.java.version>
 
         <air.main.basedir>\${project.basedir}</air.main.basedir>
 
@@ -48,10 +36,10 @@
         <air.check.fail-checkstyle>true</air.check.fail-checkstyle>
         <air.check.skip-checkstyle>false</air.check.skip-checkstyle>
 
-        <dep.trino.version>436</dep.trino.version>
-        <dep.airlift.version>239</dep.airlift.version>
-        <dep.joda.version>2.12.6</dep.joda.version>
-        <dep.errorprone.version>2.24.1</dep.errorprone.version>
+        <dep.trino.version>472</dep.trino.version>
+        <dep.airlift.version>312</dep.airlift.version>
+        <dep.joda.version>2.13.1</dep.joda.version>
+        <dep.errorprone.version>2.36.0</dep.errorprone.version>
 
         <air.javadoc.lint>-missing</air.javadoc.lint>
         <project.scm.id>github</project.scm.id>
@@ -83,6 +71,12 @@
         </dependency>
 
         <dependency>
+            <groupId>org.netezza</groupId>
+            <artifactId>nzjdbc</artifactId>
+            <version>4.0</version>
+        </dependency>
+
+        <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-annotations</artifactId>
             <scope>provided</scope>
@@ -97,6 +91,11 @@
         <dependency>
             <groupId>io.opentelemetry</groupId>
             <artifactId>opentelemetry-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.opentelemetry</groupId>
+            <artifactId>opentelemetry-api-incubator</artifactId>
             <scope>provided</scope>
         </dependency>
 
@@ -215,7 +214,6 @@
             <artifactId>junit-jupiter-api</artifactId>
             <scope>test</scope>
         </dependency>
-
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
@@ -238,6 +236,14 @@
         </dependency>
 
     </dependencies>
+
+    <repositories>
+        <repository>
+            <id>local-netezza</id>
+            <name>netezza</name>
+            <url>file://${project.basedir}/resources/repo</url>
+        </repository>
+    </repositories>
 
     <build>
         <plugins>

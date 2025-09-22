@@ -1,7 +1,5 @@
-ARG TRINO_VERSION
-FROM nineinchnick/trino-core:$TRINO_VERSION
 
-ARG VERSION
+FROM trinodb/trino:472
 
-ADD target/${artifactId}-$VERSION/ /usr/lib/trino/plugin/${connectorName}/
-ADD catalog/${connectorName}.properties /etc/trino/catalog/${connectorName}.properties
+ADD target/trino-example-jdbc-0.9-SNAPSHOT/ /usr/lib/trino/plugin/netezza/
+ADD catalog/netezza.properties /etc/trino/catalog/netezza.properties
